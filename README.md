@@ -92,6 +92,8 @@ TwinLife/
 │       └── twinlife-banner.svg
 ├── frontend/
 │   ├── index.html                 # Public landing page
+│   ├── api/
+│   │   └── firebase-config.js     # Vercel Node Function for public Firebase web config
 │   ├── login.html
 │   ├── signup.html
 │   ├── forgot-password.html
@@ -156,6 +158,33 @@ Open [http://localhost:8000](http://localhost:8000). The public landing page is
 the home route. Choose **Create account** or **Log in** to enter the app. Without
 Firebase settings, authentication is only a local demo.
 
+### Deploy the frontend and Firebase auth to Vercel
+
+TwinLife can be deployed to Vercel without running the FastAPI server. The
+frontend is static HTML/CSS/JavaScript, Firebase Authentication and Firestore
+operate from the browser, and a small Vercel Node Function at
+`frontend/api/firebase-config.js` supplies the Firebase web configuration.
+It is a Vercel serverless function, not an Express server.
+
+1. Import `AnnsuChoudhary/TwinLife` into Vercel.
+2. Set **Root Directory** to `frontend` and **Framework Preset** to **Other**.
+   No build command or package install is required.
+3. Add these environment variables in the Vercel project settings for each
+   environment you plan to deploy:
+   `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`,
+   `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, and
+   `FIREBASE_APP_ID`.
+4. Deploy (or redeploy after adding/changing environment variables).
+5. In Firebase Authentication's **Authorized domains**, add the assigned
+   `*.vercel.app` hostname and any custom domain you connect.
+
+The deployed root URL opens the landing page. Signup and login use Firebase
+Authentication once the variables are set. Without them the site falls back to
+local demo mode; that is not real account authentication or cloud persistence.
+Keep Firestore and Storage rules deployed and tested before using real personal
+information. Do not set `FIREBASE_CREDENTIALS` in the frontend project; the
+browser features do not require a Firebase Admin service-account key.
+
 ### Configure Firebase
 
 1. Create a Firebase project and register a **Web app**.
@@ -163,13 +192,15 @@ Firebase settings, authentication is only a local demo.
 3. In Firebase Authentication, enable **Email/Password** and **Google** sign-in.
 4. Create a Cloud Firestore database and a Firebase Storage bucket.
 5. Deploy and verify `firestore.rules` and `storage.rules`.
-6. Add your local development URL to Firebase Authentication's authorized domains.
-7. Restart Uvicorn after changing `.env`.
+6. Add your local development URL and, if deploying to Vercel, the Vercel
+   hostname to Firebase Authentication's authorized domains.
+7. For local FastAPI development, restart Uvicorn after changing `.env`.
 
-The FastAPI endpoint `/api/firebase-config` serves only the Firebase web app
-configuration needed by the browser. Firebase web API keys identify the project;
-they are not service-account credentials. **Never put service-account JSON,
-private keys, or other server credentials in frontend files or commit them.**
+The local FastAPI endpoint and Vercel Node Function `/api/firebase-config` serve
+only the Firebase web app configuration needed by the browser. Firebase web API
+keys identify the project; they are not service-account credentials. **Never put
+service-account JSON, private keys, or other server credentials in frontend
+files or commit them.**
 
 `FIREBASE_CREDENTIALS` is an optional server-side Firebase Admin service-account
 JSON value for future backend Admin SDK functionality. It is not needed for the

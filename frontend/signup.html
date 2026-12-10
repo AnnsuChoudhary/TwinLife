@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — TwinLife</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/pages.css">
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <a class="brand" href="/"><span class="brand-mark">t</span><span>TwinLife</span></a>
+    <h1>Create your account</h1><p>Start building your personal health workspace.</p>
+    <form id="signup-form">
+      <div class="form-grid">
+        <div class="field"><label for="full-name">Full name</label><input id="full-name" autocomplete="name" required></div>
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="new-password" minlength="6" required></div>
+        <div class="field"><label for="confirm-password">Confirm password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="6" required></div>
+      </div>
+      <div class="auth-actions"><button class="button button-primary" type="submit">Create account</button></div>
+    </form>
+    <div class="divider">or</div>
+    <button class="button button-secondary" id="google-signup" type="button" style="width:100%">Continue with Google</button>
+    <div class="auth-links"><span>Already have an account?</span><a href="/login.html">Sign in</a></div>
+  </main>
+  <script type="module">
+    import { signUp, googleSignIn, redirectAuthenticated } from "/js/auth.js";
+    import { toast } from "/js/app-core.js";
+    await redirectAuthenticated();
+    document.querySelector("#signup-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      if (password.value !== confirmPassword.value) return toast("Passwords do not match.");
+      const button = event.currentTarget.querySelector("[type=submit]");
+      button.disabled = true;
+      try {
+        await signUp(fullName.value.trim(), email.value.trim(), password.value);
+        toast("Account created. Please check your email for verification.");
+        window.location.assign("/dashboard.html");
+      } catch (error) { toast(error.message || "Could not create account."); }
+      finally { button.disabled = false; }
+    });
+    document.querySelector("#google-signup").addEventListener("click", async () => {
+      try {
+        const user = await googleSignIn();
+        if (user) window.location.assign("/dashboard.html");
+      } catch (error) { toast(error.message || "Google sign-up failed."); }
+    });
+  </script>
+</body>
+</html>

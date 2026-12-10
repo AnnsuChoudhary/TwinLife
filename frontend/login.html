@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in — TwinLife</title>
+  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/pages.css">
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <a class="brand" href="/"><span class="brand-mark">t</span><span>TwinLife</span></a>
+    <h1>Welcome back</h1><p>Sign in to continue to your health workspace.</p>
+    <form id="login-form">
+      <div class="form-grid">
+        <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required minlength="6"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12px;color:#69778a">
+        <input id="remember" type="checkbox" checked> Remember me
+      </label>
+      <div class="auth-actions">
+        <button class="button button-primary" type="submit">Sign in</button>
+      </div>
+    </form>
+    <div class="divider">or</div>
+    <button class="button button-secondary" id="google-login" type="button" style="width:100%">Continue with Google</button>
+    <div class="auth-links"><a href="/forgot-password.html">Forgot password?</a><a href="/signup.html">Create account</a></div>
+  </main>
+  <script type="module">
+    import { signIn, googleSignIn, redirectAuthenticated } from "/js/auth.js";
+    import { toast } from "/js/app-core.js";
+    await redirectAuthenticated();
+    document.querySelector("#login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = event.currentTarget.querySelector("[type=submit]");
+      button.disabled = true;
+      try {
+        await signIn(email.value.trim(), password.value, remember.checked);
+        window.location.assign("/dashboard.html");
+      } catch (error) {
+        toast(error.message || "Could not sign in.");
+      } finally { button.disabled = false; }
+    });
+    document.querySelector("#google-login").addEventListener("click", async () => {
+      try {
+        const user = await googleSignIn();
+        if (user) window.location.assign("/dashboard.html");
+      } catch (error) { toast(error.message || "Google sign-in failed."); }
+    });
+  </script>
+</body>
+</html>

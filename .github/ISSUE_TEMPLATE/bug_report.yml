@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem in TwinLife.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping improve TwinLife. Do not include real health information,
+        credentials, tokens, or other private data in this report.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+      placeholder: A clear, concise description.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: List the steps using synthetic or demo data only.
+      placeholder: |
+        1. Open ...
+        2. Select ...
+        3. See ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Browser, operating system, and commit/branch if known.
+      placeholder: Firefox on Ubuntu, latest main
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant error output
+      description: Remove secrets and personal information before sharing.
+      render: text
+    validations:
+      required: false

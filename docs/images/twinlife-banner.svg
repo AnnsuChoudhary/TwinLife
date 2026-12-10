@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="420" viewBox="0 0 1600 420" fill="none">
+  <defs>
+    <linearGradient id="background" x1="120" y1="20" x2="1500" y2="420" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFA"/>
+      <stop offset=".52" stop-color="#EDF5F3"/>
+      <stop offset="1" stop-color="#E3EFEC"/>
+    </linearGradient>
+    <linearGradient id="orb" x1="1110" y1="58" x2="1440" y2="372" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D9ECE7"/>
+      <stop offset="1" stop-color="#B9D7D1"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#258A80"/>
+      <stop offset="1" stop-color="#185F68"/>
+    </linearGradient>
+    <filter id="shadow" x="980" y="12" width="500" height="440" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="420" rx="28" fill="url(#background)"/>
+  <circle cx="1242" cy="214" r="165" fill="#9FC7BE" opacity=".28" filter="url(#shadow)"/>
+  <circle cx="1250" cy="210" r="157" fill="url(#orb)" stroke="#A8CCC4"/>
+  <circle cx="1250" cy="210" r="121" stroke="#78AAA0" stroke-opacity=".48" stroke-dasharray="4 10"/>
+  <circle cx="1250" cy="210" r="84" fill="#F9FCFB" stroke="#fff" stroke-width="8"/>
+  <path d="M1213 213h22l12-28 20 53 13-25h20" stroke="#35877E" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="1096" cy="113" r="8" fill="#34877D"/>
+  <circle cx="1408" cy="174" r="7" fill="#7B9DCA"/>
+  <circle cx="1168" cy="346" r="6" fill="#C99B5E"/>
+  <path d="M1096 113l75 42m237 19-64 4m-176 168 40-48" stroke="#6D9E96" stroke-opacity=".5" stroke-dasharray="4 8"/>
+  <rect x="1016" y="69" width="174" height="57" rx="12" fill="#fff" fill-opacity=".92" stroke="#DDE9E6"/>
+  <circle cx="1043" cy="97" r="13" fill="#E9F4F1"/>
+  <path d="M1037 97h12m-6-6v12" stroke="#34877D" stroke-width="2" stroke-linecap="round"/>
+  <text x="1065" y="94" fill="#8A9B9E" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">YOUR HEALTH TWIN</text>
+  <text x="1065" y="110" fill="#41556A" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">A connected view</text>
+  <rect x="1324" y="285" width="196" height="58" rx="12" fill="#fff" fill-opacity=".94" stroke="#DDE9E6"/>
+  <rect x="1340" y="300" width="28" height="28" rx="8" fill="#F1EFF9"/>
+  <path d="M1349 306h10v15h-10z" stroke="#7569A8" stroke-width="1.7"/>
+  <path d="M1351 310h6m-6 4h6m-6 4h4" stroke="#7569A8" stroke-width="1.4" stroke-linecap="round"/>
+  <text x="1378" y="309" fill="#8A9B9E" font-family="Inter,Arial,sans-serif" font-size="9" font-weight="700" letter-spacing="1">HEALTH RECORDS</text>
+  <text x="1378" y="326" fill="#41556A" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700">Together, in context</text>
+  <rect x="76" y="71" width="45" height="45" rx="14" fill="url(#mark)"/>
+  <text x="91" y="104" fill="#fff" font-family="Inter,Arial,sans-serif" font-size="34" font-weight="800">t</text>
+  <text x="137" y="101" fill="#26394D" font-family="Inter,Arial,sans-serif" font-size="23" font-weight="800" letter-spacing="-1">TwinLife</text>
+  <text x="76" y="190" fill="#258178" font-family="Inter,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="2.3">YOUR PERSONAL HEALTH WORKSPACE</text>
+  <text x="76" y="247" fill="#26394D" font-family="Inter,Arial,sans-serif" font-size="47" font-weight="700" letter-spacing="-2">Make sense of your health.</text>
+  <text x="76" y="303" fill="#258178" font-family="Inter,Arial,sans-serif" font-size="47" font-weight="700" letter-spacing="-2">Keep life in focus.</text>
+  <text x="78" y="348" fill="#718194" font-family="Inter,Arial,sans-serif" font-size="17">A calmer place for your health story.</text>
+</svg>
